@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Mert",
+  "classifications": ["Web", "API", "CleanArchitecture", "Clean"],
+  "identity": "Mert.CleanArchitectureTemplate",
+  "name": "Clean Architecture .NET 8 Template",
+  "shortName": "catemplate",
+  "tags": { "language": "C#", "type": "solution" },
+  "sources": [
+    {
+      "modifiers": [
+        {  }
+      ]
+    }
+  ],
+  "symbols": {
+    "solutionName": {
+      "type": "parameter",
+      "defaultValue": "CleanArchitectureTemplate",
+      "replaces": "CleanArchitectureTemplate"
+    }
+  },
+  "postActions": [
+    {
+      "actionId": "CB9F5DD9-0D17-45F7-8121-4378AB41C75D",
+      "description": "Restore NuGet packages",
+      "manualInstructions": ["dotnet restore"],
+      "continueOnError": true
+    },
+    {
+      "actionId": "9F5A84CC-0D17-45F7-8121-4378AB41C75D",
+      "description": "Create solution file and add projects",
+      "manualInstructions": [
+        "dotnet new sln -n $solutionName$",
+        "dotnet sln add Domain/Domain.csproj",
+        "dotnet sln add Infrastructure/Infrastructure.csproj",
+        "dotnet sln add Application/Application.csproj"
+      ],
+      "continueOnError": false
+    }
+  ]
+}
